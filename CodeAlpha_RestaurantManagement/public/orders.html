@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html class="light dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Orders Page</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#24542b",
+                        secondary: "#F7F4FF",
+                        accent: "#F4B860",
+                        success: "#4CAF50",
+                        warning: "#FF9800",
+                        error: "#F44336",
+                        "text-dark": "#2C2C2C",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#151d16"
+                    },
+                    fontFamily: {
+                        display: "Work Sans"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="flex flex-row min-h-screen">
+            <!-- SideNavBar -->
+            <aside
+                class="w-64 bg-white dark:bg-gray-800 p-4 flex flex-col justify-between shadow-lg sticky top-0 h-screen">
+                <div class="flex flex-col gap-6">
+                    <div class="flex items-center gap-3 px-2">
+                        <div
+                            class="bg-primary rounded-full size-12 flex items-center justify-center text-white font-bold">
+                            CA</div>
+                        <div class="flex flex-col">
+                            <h1 class="text-text-dark dark:text-white text-base font-bold leading-normal">CodeAlpha
+                                Bistro</h1>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Admin Panel
+                            </p>
+                        </div>
+                    </div>
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="index.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">dashboard</span>
+                            <p class="text-sm font-medium leading-normal">Dashboard</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-white shadow-md"
+                            href="orders.html">
+                            <span class="material-symbols-outlined text-2xl">receipt_long</span>
+                            <p class="text-sm font-bold leading-normal">Orders</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="menu.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">menu_book</span>
+                            <p class="text-sm font-medium leading-normal">Menu</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="tables.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">table_restaurant</span>
+                            <p class="text-sm font-medium leading-normal">Tables</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="reservations.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">calendar_month</span>
+                            <p class="text-sm font-medium leading-normal">Reservations</p>
+                        </a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined !font-light text-2xl">help_center</span>
+                        <p class="text-sm font-medium leading-normal">Help Center</p>
+                    </a>
+                </div>
+            </aside>
+            <!-- Main Content -->
+            <main class="flex-1 p-8">
+                <div class="flex flex-col gap-8">
+                    <!-- PageHeading -->
+                    <header class="flex flex-wrap justify-between items-center gap-4">
+                        <div class="flex flex-col gap-1">
+                            <h1 class="text-text-dark dark:text-white text-4xl font-black leading-tight tracking-tight">
+                                Orders</h1>
+                            <p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">Track and
+                                manage customer orders in real-time.</p>
+                        </div>
+                        <button onclick="openOrderModal()"
+                            class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-wide shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-shadow">
+                            <span class="material-symbols-outlined !font-light">add_shopping_cart</span>
+                            <span class="truncate">New Order</span>
+                        </button>
+                    </header>
+
+                    <!-- Table -->
+                    <div class="w-full overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-lg">
+                        <div class="overflow-x-auto">
+                            <table id="ordersTable" class="w-full">
+                                <thead>
+                                    <tr class="bg-gray-50 dark:bg-gray-700/50">
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Table</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Items</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Total</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Status</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <!-- Rows will be populated by JS -->
+                                    <tr>
+                                        <td colspan="5" class="px-6 py-8 text-center text-gray-500">Loading orders...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create Order Modal -->
+    <div id="orderModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-2xl m-4 max-h-[90vh] overflow-y-auto">
+            <div
+                class="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 p-4 sticky top-0 bg-white dark:bg-gray-800 z-10">
+                <h2 class="text-lg font-bold text-text-dark dark:text-white">New Order</h2>
+                <button onclick="closeOrderModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-6">
+                <!-- Table Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">Select Table</label>
+                    <div id="tableSelection" class="grid grid-cols-4 gap-3">
+                        <!-- Tables loaded by JS -->
+                        <p class="text-sm text-gray-500 col-span-4">Loading tables...</p>
+                    </div>
+                </div>
+
+                <!-- Menu Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">Add Items</label>
+                    <div id="menuSelection" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-60 overflow-y-auto p-1">
+                        <!-- Menu items loaded by JS -->
+                        <p class="text-sm text-gray-500 col-span-2">Loading menu...</p>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-gray-50 dark:bg-gray-700/30 rounded-lg p-4">
+                    <h3 class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-3">Order Summary</h3>
+                    <div id="orderSummary" class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                        <p class="italic text-gray-400">No items selected</p>
+                    </div>
+                    <div
+                        class="mt-4 pt-3 border-t border-gray-200 dark:border-gray-600 flex justify-between items-center font-bold text-lg text-primary dark:text-success">
+                        <span>Total:</span>
+                        <span id="orderTotal">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="flex justify-end gap-3 p-4 bg-gray-50 dark:bg-gray-700/50 border-t border-gray-100 dark:border-gray-700 rounded-b-xl sticky bottom-0">
+                <button onclick="closeOrderModal()"
+                    class="h-10 px-5 rounded-lg text-sm font-bold text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-500 border border-gray-300 dark:border-gray-500 transition-colors">Cancel</button>
+                <button onclick="createOrder()"
+                    class="h-10 px-5 rounded-lg text-sm font-bold text-white bg-primary hover:bg-primary/90 transition-colors shadow-sm">Place
+                    Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/orders.js"></script>
+    <script>
+        // Modal & Logic for Orders
+        let selectedTable = null;
+        let selectedItems = {}; // { menuItemId: { item, quantity } }
+
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.remove('hidden');
+            loadTablesForModal();
+            loadMenuForModal();
+            resetOrderForm();
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        function resetOrderForm() {
+            selectedTable = null;
+            selectedItems = {};
+            updateOrderSummary();
+            // Reset UI selection states if needed
+        }
+
+        async function loadTablesForModal() {
+            try {
+                const response = await fetch('http://localhost:5002/tables');
+                const tables = await response.json();
+                const container = document.getElementById('tableSelection');
+
+                container.innerHTML = tables.map(table => `
+                    <button onclick="selectTable('${table.tableNumber}', this)" 
+                        class="p-3 rounded-lg border-2 text-sm font-bold transition-all ${table.status === 'occupied' ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-200' : 'border-gray-200 hover:border-primary hover:bg-primary/5'}">
+                        T-${table.tableNumber}
+                        <span class="block text-xs font-normal text-gray-500">${table.capacity} seats</span>
+                    </button>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadMenuForModal() {
+            try {
+                const response = await fetch('http://localhost:5002/menu');
+                const items = await response.json();
+                const container = document.getElementById('menuSelection');
+
+                container.innerHTML = items.map(item => `
+                    <div class="flex items-center justify-between p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+                        <div>
+                            <p class="font-bold text-sm text-text-dark dark:text-white">${item.name}</p>
+                            <p class="text-xs text-gray-500">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateItemQuantity('${item._id}', '${item.name}', ${item.price}, -1)" class="size-6 rounded bg-gray-100 hover:bg-gray-200 flex items-center justify-center">-</button>
+                            <span id="qty-${item._id}" class="text-sm font-bold w-4 text-center">0</span>
+                            <button onclick="updateItemQuantity('${item._id}', '${item.name}', ${item.price}, 1)" class="size-6 rounded bg-primary text-white hover:bg-primary/90 flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        function selectTable(tableNum, btn) {
+            selectedTable = tableNum;
+            // Visual feedback
+            document.querySelectorAll('#tableSelection button').forEach(b => b.classList.remove('border-primary', 'bg-primary/10'));
+            btn.classList.add('border-primary', 'bg-primary/10');
+        }
+
+        function updateItemQuantity(id, name, price, change) {
+            if (!selectedItems[id]) selectedItems[id] = { name, price, quantity: 0 };
+
+            selectedItems[id].quantity += change;
+            if (selectedItems[id].quantity < 0) selectedItems[id].quantity = 0;
+
+            document.getElementById(`qty-${id}`).textContent = selectedItems[id].quantity;
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            const container = document.getElementById('orderSummary');
+            const totalEl = document.getElementById('orderTotal');
+            let total = 0;
+            let html = '';
+
+            for (const [id, item] of Object.entries(selectedItems)) {
+                if (item.quantity > 0) {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    html += `
+                        <div class="flex justify-between">
+                            <span>${item.quantity}x ${item.name}</span>
+                            <span>$${itemTotal.toFixed(2)}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            container.innerHTML = html || '<p class="italic text-gray-400">No items selected</p>';
+            totalEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        async function createOrder() {
+            if (!selectedTable) {
+                alert('Please select a table');
+                return;
+            }
+
+            const items = Object.entries(selectedItems)
+                .filter(([_, item]) => item.quantity > 0)
+                .map(([id, item]) => ({
+                    menuItemId: id,
+                    quantity: item.quantity
+                }));
+
+            if (items.length === 0) {
+                alert('Please select at least one item');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5002/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tableNumber: parseInt(selectedTable),
+                        items: items
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert('Order placed successfully!');
+                    closeOrderModal();
+                    if (typeof loadOrders === 'function') {
+                        loadOrders();
+                    } else {
+                        location.reload();
+                    }
+                } else {
+                    alert(result.message || 'Failed to place order');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to place order');
+            }
+        }
+    </script>
+</body>
+
+</html>

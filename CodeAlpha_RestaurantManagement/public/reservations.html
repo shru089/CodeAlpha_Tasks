@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html class="light dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Reservations Page</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#24542b",
+                        secondary: "#F7F4FF",
+                        accent: "#F4B860",
+                        success: "#4CAF50",
+                        warning: "#FF9800",
+                        error: "#F44336",
+                        "text-dark": "#2C2C2C",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#151d16"
+                    },
+                    fontFamily: {
+                        display: "Work Sans"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="flex flex-row min-h-screen">
+            <!-- SideNavBar -->
+            <aside
+                class="w-64 bg-white dark:bg-gray-800 p-4 flex flex-col justify-between shadow-lg sticky top-0 h-screen">
+                <div class="flex flex-col gap-6">
+                    <div class="flex items-center gap-3 px-2">
+                        <div
+                            class="bg-primary rounded-full size-12 flex items-center justify-center text-white font-bold">
+                            CA</div>
+                        <div class="flex flex-col">
+                            <h1 class="text-text-dark dark:text-white text-base font-bold leading-normal">CodeAlpha
+                                Bistro</h1>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">Admin Panel
+                            </p>
+                        </div>
+                    </div>
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="index.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">dashboard</span>
+                            <p class="text-sm font-medium leading-normal">Dashboard</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="orders.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">receipt_long</span>
+                            <p class="text-sm font-medium leading-normal">Orders</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="menu.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">menu_book</span>
+                            <p class="text-sm font-medium leading-normal">Menu</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                            href="tables.html">
+                            <span class="material-symbols-outlined !font-light text-2xl">table_restaurant</span>
+                            <p class="text-sm font-medium leading-normal">Tables</p>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-white shadow-md"
+                            href="reservations.html">
+                            <span class="material-symbols-outlined text-2xl">calendar_month</span>
+                            <p class="text-sm font-bold leading-normal">Reservations</p>
+                        </a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <a class="flex items-center gap-3 px-3 py-2 text-gray-500 dark:text-gray-400 hover:bg-secondary dark:hover:bg-primary/20 hover:text-primary dark:hover:text-white rounded-lg transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined !font-light text-2xl">help_center</span>
+                        <p class="text-sm font-medium leading-normal">Help Center</p>
+                    </a>
+                </div>
+            </aside>
+            <!-- Main Content -->
+            <main class="flex-1 p-8">
+                <div class="flex flex-col gap-8">
+                    <!-- PageHeading -->
+                    <header class="flex flex-wrap justify-between items-center gap-4">
+                        <div class="flex flex-col gap-1">
+                            <h1 class="text-text-dark dark:text-white text-4xl font-black leading-tight tracking-tight">
+                                Reservations</h1>
+                            <p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">Manage all
+                                your restaurant bookings in one place.</p>
+                        </div>
+                        <button onclick="openReservationModal()"
+                            class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-wide shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-shadow">
+                            <span class="material-symbols-outlined !font-light">add_circle</span>
+                            <span class="truncate">Create Reservation</span>
+                        </button>
+                    </header>
+
+                    <!-- Table -->
+                    <div class="w-full overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-lg">
+                        <div class="overflow-x-auto">
+                            <table id="reservationsTable" class="w-full">
+                                <thead>
+                                    <tr class="bg-gray-50 dark:bg-gray-700/50">
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Customer Name</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Phone</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            People</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Table</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Date & Time</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Status</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                            Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <!-- Rows will be populated by JS -->
+                                    <tr>
+                                        <td colspan="7" class="px-6 py-8 text-center text-gray-500">Loading
+                                            reservations...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create Reservation Modal -->
+    <div id="reservationModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-md m-4">
+            <div class="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 p-4">
+                <h2 class="text-lg font-bold text-text-dark dark:text-white">New Reservation</h2>
+                <button onclick="closeReservationModal()"
+                    class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="reservationForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-1">Customer Name</label>
+                    <input id="resName" type="text"
+                        class="w-full h-11 px-4 rounded-lg border-gray-300 dark:border-gray-600 bg-secondary dark:bg-gray-700 dark:text-white focus:ring-primary focus:border-primary"
+                        required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-1">Phone Number</label>
+                    <input id="resPhone" type="tel"
+                        class="w-full h-11 px-4 rounded-lg border-gray-300 dark:border-gray-600 bg-secondary dark:bg-gray-700 dark:text-white focus:ring-primary focus:border-primary">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-1">Number of
+                            People</label>
+                        <input id="resPeople" type="number" min="1"
+                            class="w-full h-11 px-4 rounded-lg border-gray-300 dark:border-gray-600 bg-secondary dark:bg-gray-700 dark:text-white focus:ring-primary focus:border-primary"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-1">Date &
+                            Time</label>
+                        <input id="resTime" type="datetime-local"
+                            class="w-full h-11 px-4 rounded-lg border-gray-300 dark:border-gray-600 bg-secondary dark:bg-gray-700 dark:text-white focus:ring-primary focus:border-primary"
+                            required>
+                    </div>
+                </div>
+            </form>
+            <div
+                class="flex justify-end gap-3 p-4 bg-gray-50 dark:bg-gray-700/50 border-t border-gray-100 dark:border-gray-700 rounded-b-xl">
+                <button onclick="closeReservationModal()"
+                    class="h-10 px-5 rounded-lg text-sm font-bold text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-600 hover:bg-gray-100 dark:hover:bg-gray-500 border border-gray-300 dark:border-gray-500 transition-colors">Cancel</button>
+                <button onclick="createReservation()"
+                    class="h-10 px-5 rounded-lg text-sm font-bold text-white bg-primary hover:bg-primary/90 transition-colors shadow-sm">Create
+                    Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/reservations.js"></script>
+    <script>
+        // Modal functions for Reservations
+        function openReservationModal() {
+            document.getElementById('reservationModal').classList.remove('hidden');
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservationModal').classList.add('hidden');
+        }
+
+        async function createReservation() {
+            const name = document.getElementById('resName').value;
+            const phone = document.getElementById('resPhone').value;
+            const people = parseInt(document.getElementById('resPeople').value);
+            const time = document.getElementById('resTime').value;
+
+            if (!name || !people || !time) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5002/reservations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerName: name,
+                        customerPhone: phone,
+                        numberOfPeople: people,
+                        reservationTime: time
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert('Reservation created successfully!');
+                    closeReservationModal();
+                    // Reload reservations (function from reservations.js)
+                    if (typeof loadReservations === 'function') {
+                        loadReservations();
+                    } else {
+                        location.reload();
+                    }
+                } else {
+                    alert(result.message || 'Failed to create reservation');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to create reservation');
+            }
+        }
+    </script>
+</body>
+
+</html>
